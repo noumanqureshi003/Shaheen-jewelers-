@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حساب کتاب – سعید انور</title>
+<meta name="claude:search" content="Urdu bookkeeping app for two jewelry shops. Record gold and silver sales, purchases, expenses, customer credit ledger and monthly summary. Works on a phone; data is saved in the browser. Similar to a digital khata or ledger.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f4f1;--card:#fff;--ink:#16302b;--mute:#6b7c77;--line:#dbe2de;--main:#0f4a3f;--onmain:#fff;--gold:#a87a12;--red:#b3392f;--grn:#1d7a4d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1715;--card:#18231f;--ink:#e8efec;--mute:#93a59f;--line:#2a3a35;--main:#d6a93a;--onmain:#1a1405;--gold:#d6a93a;--red:#ef7b70;--grn:#5fcf96}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1715;--card:#18231f;--ink:#e8efec;--mute:#93a59f;--line:#2a3a35;--main:#d6a93a;--onmain:#1a1405;--gold:#d6a93a;--red:#ef7b70;--grn:#5fcf96}
+:root{--blu:#2b5fa3;--pur:#7a4fa3;--soft:#e8efeb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blu:#7db0ef;--pur:#b79af0;--soft:#1f2d28}}
+:root[data-theme="dark"]{--blu:#7db0ef;--pur:#b79af0;--soft:#1f2d28}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Naskh Arabic","Geeza Pro",Tahoma,serif;padding:0 12px calc(86px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px}
+h1{font-size:19px;margin:0}
+.cloud{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:3px 12px;font:inherit;font-size:13px;white-space:nowrap}
+.cloud.warn{border-color:var(--gold);color:var(--gold)}.cloud.ok{border-color:var(--grn);color:var(--grn)}
+.shops{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:10px}
+.shops button{flex:1;padding:8px 6px;border:0;background:transparent;color:var(--mute);border-radius:10px;font:inherit;font-weight:700;line-height:1.4}
+.shops button.on{background:var(--main);color:var(--onmain)}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--mute);padding:2px 0;line-height:1.35}
+.nav button i{display:block;font-style:normal;font-size:21px}
+.nav button.on{color:var(--main);font-weight:700}
+.sub{display:flex;gap:6px;margin-bottom:12px}
+.sub button{flex:1;padding:7px 4px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);border-radius:10px;font:inherit;font-size:14px}
+.sub button.on{border-color:var(--main);color:var(--main);font-weight:700;background:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.box small{color:var(--mute);display:block;line-height:1.4}.box b{font-size:19px}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+.sec{font-size:14px;color:var(--mute);font-weight:700;margin:16px 0 6px}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form .full{grid-column:1/-1}
+label{font-size:13px;color:var(--mute);display:block;line-height:1.5}
+input,select{width:100%;min-height:42px;font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.go{grid-column:1/-1;background:var(--main);color:var(--onmain);border:0;border-radius:10px;padding:10px;min-height:46px;font:inherit;font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px;padding-bottom:4px}
+.chips button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:2px 14px;font:inherit;font-size:14px}
+.chips button.on{background:var(--main);color:var(--onmain);border-color:var(--main)}
+.day{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:12px 2px 4px}
+.row{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c,var(--line));border-radius:12px;padding:8px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.row .l{line-height:1.5}.row .l small{color:var(--mute);display:block}
+.row button{background:none;border:0;color:var(--mute);font-size:18px;padding:6px 10px}
+.amt{font-weight:700;white-space:nowrap}
+.empty{color:var(--mute);text-align:center;padding:20px 0}
+.small{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:38px;font:inherit;margin:4px 0 0 6px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--c)}
+.pn{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-end}
+.pn>div{background:var(--bg);width:100%;max-width:560px;margin:0 auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+textarea{width:100%;min-height:60px;font:12px monospace;direction:ltr;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+details{margin-top:12px;font-size:14px;color:var(--mute)}
+#gate{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:16px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>حساب کتاب – سعید انور</h1><button class="cloud" id="cl" onclick="openCloud()"></button></div>
+<div class="shops" id="shops"></div>
+<div id="sub"></div>
+<div id="view"></div>
+</div>
+<nav class="nav" id="tabs"></nav>
+<div id="pn"></div>
+<div id="gate"></div>
+<script>
+const SHOPS=["شاہین چوڑی میکر","سعید انور جیولرز"];
+const TYPES={sale:"فروخت",buy:"خرید",exp:"خرچہ",rec:"گاہک سے وصولی",pay:"ادائیگی (ہم نے دی)"};
+const ITEMS=["سونا","چاندی","چوڑی/مزدوری","دیگر"];
+const S={shop:0,tab:"add",rows:[],bills:[],orders:[],pur:[],rate:"",month:new Date().toISOString().slice(0,7)};
+const mem={};
+function load(){try{const v=localStorage.getItem("hisab1");if(v)S.rows=JSON.parse(v)||[]}catch(e){try{S.rows=JSON.parse(mem.v||"[]")}catch(_){}}}
+function save(){stampBy();const v=JSON.stringify(S.rows);mem.v=v;try{localStorage.setItem("hisab1",v)}catch(e){}dirty()}
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fm=n=>Math.round(n).toLocaleString("en-US");
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mine=()=>S.rows.filter(r=>r.s===S.shop);
+// cash flow: + received, − paid
+function cash(r){if(r.k==="b")return r.cr;if(r.t==="sale"||r.t==="rec")return r.pay==="cash"||r.t==="rec"?r.a:0;if(r.t==="buy")return r.pay==="cash"?-r.a:0;return -r.a}
+// party balance: + they owe us, − we owe them
+function bal(r){if(r.k==="b")return r.bl;if(r.t==="sale"&&r.pay==="udhaar")return r.a;if(r.t==="buy"&&r.pay==="udhaar")return -r.a;if(r.t==="rec")return -r.a;if(r.t==="pay")return r.a;return 0}
+function sum(rows,t){return rows.filter(r=>r.t===t).reduce((a,r)=>a+r.a,0)}
+const NAV=[["dash","🏠","ڈیش بورڈ"],["add","📝","اندراج"],["rec","📒","ریکارڈ"],["led","👥","کھاتہ"],["jw","💎","زیور"],["sum","📊","خلاصہ"]];
+const SUB=[["bil","بل"],["ord","آرڈر"],["old","پرانا سونا"]],JW=["bil","ord","old"];
+const TC={sale:"--grn",buy:"--blu",exp:"--red",rec:"--gold",pay:"--pur"};
+const RST="S.vb=S.ed=S.ctx=S.pre=S.ov=S.eo=S.vp=S.ep=null;";
+function nav(k){eval(RST);S.tab=k==="jw"?(JW.includes(S.tab)?S.tab:"bil"):k;draw()}
+function chrome(){
+ document.getElementById("shops").innerHTML=SHOPS.map((n,i)=>`<button class="${S.shop===i?"on":""}" onclick="${RST}S.shop=${i};draw()">${n}</button>`).join("");
+ const a=JW.includes(S.tab)?"jw":S.tab,sb=document.getElementById("sub");
+ document.getElementById("tabs").innerHTML=NAV.map(([k,ic,n])=>`<button class="${a===k?"on":""}" onclick="nav('${k}')"><i>${ic}</i>${n}</button>`).join("");
+ sb.className=a==="jw"?"sub":"";
+ sb.innerHTML=a==="jw"?SUB.map(([k,n])=>`<button class="${S.tab===k?"on":""}" onclick="${RST}S.tab='${k}';draw()">${n}</button>`).join(""):"";
+ cloudBtn();
+}
+function stats(rows){const c=rows.reduce((a,r)=>a+cash(r),0);return `<div class="grid">
+<div class="box"><small>فروخت</small><b>${fm(sum(rows,"sale"))}</b></div>
+<div class="box"><small>خرید</small><b>${fm(sum(rows,"buy"))}</b></div>
+<div class="box"><small>خرچہ</small><b>${fm(sum(rows,"exp"))}</b></div>
+<div class="box"><small>نقد آمد − نقد خرچ</small><b class="${c<0?"neg":"pos"}">${fm(c)}</b></div></div>`}
+function addView(){
+ const td=mine().filter(r=>r.d===today());
+ return `<small style="color:var(--mute)">آج کا حساب</small>${stats(td)}
+<form onsubmit="return add(event)">
+<div><label>قسم</label><select id="t">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+<div><label>چیز</label><select id="i">${ITEMS.map(v=>`<option>${v}</option>`).join("")}</select></div>
+<div><label>وزن (گرام)</label><input id="w" type="number" step="0.001" inputmode="decimal"></div>
+<div><label>رقم (روپے)</label><input id="a" type="number" step="1" inputmode="numeric" required></div>
+<div><label>نقد یا ادھار</label><select id="p"><option value="cash">نقد</option><option value="udhaar">ادھار</option></select></div>
+<div><label>تاریخ</label><input id="d" type="date" value="${today()}"></div>
+<div class="full"><label>نام (گاہک / کاریگر / دوکاندار)</label><input id="n" list="names"><datalist id="names">${[...new Set(mine().map(r=>r.n).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist></div>
+<button class="go">اندراج محفوظ کریں</button></form>`;
+}
+function add(e){e.preventDefault();
+ const g=id=>document.getElementById(id).value;
+ const r={id:Date.now(),s:S.shop,t:g("t"),i:g("i"),w:parseFloat(g("w"))||0,a:parseFloat(g("a"))||0,pay:g("p"),d:g("d")||today(),n:g("n").trim()};
+ if((r.pay==="udhaar"||r.t==="rec"||r.t==="pay")&&!r.n){const n=document.getElementById("n");n.placeholder="ادھار/وصولی کے لیے نام ضروری ہے";n.focus();return false}
+ S.rows.push(r);save();draw();return false}
+function del(id){if(!confirm)return;S.rows=S.rows.filter(r=>r.id!==id);save();draw()}
+function recView(){
+ const f=S.f||"all",L=mine().filter(r=>f==="all"||r.t===f).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).slice(0,120);
+ const chips=`<div class="chips">`+[["all","سب"],...Object.entries(TYPES)].map(([k,n])=>`<button class="${f===k?"on":""}" onclick="S.f='${k}';draw()">${n}</button>`).join("")+`</div>`;
+ let cur="";const dh=r=>{if(r.d===cur)return"";cur=r.d;return `<div class="day"><span>${r.d}</span><span>نقد ${fm(L.filter(x=>x.d===r.d).reduce((a,x)=>a+cash(x),0))}</span></div>`};
+ if(!L.length)return chips+`<div class="empty">کوئی اندراج نہیں۔ "اندراج" ٹیب سے شروع کریں۔</div>`;
+ return chips+L.map(r=>dh(r)+`<div class="row" style="--c:var(${TC[r.t]})"><div class="l"${r.bid?` style="cursor:pointer" onclick="showBill(${r.bid})"`:r.oid?` style="cursor:pointer" onclick="showOrder(${r.oid})"`:r.pid?` style="cursor:pointer" onclick="showPur(${r.pid})"`:""}><b style="color:var(--c)">${TYPES[r.t]}</b> · ${r.i}${r.w?` · ${r.w} گرام`:""}<small>${r.d}${r.by&&r.by!=="old"?" · ✍ "+esc(r.by)+(r.at?" "+new Date(r.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):""):""}${r.n?` · ${esc(r.n)}`:""}${r.pay==="udhaar"&&r.t!=="rec"?" · ادھار":""}${r.bn?" · <u onclick='showBill("+r.bid+")'>بل "+esc(r.bn)+"</u>":""}${r.on?" · <u onclick='showOrder("+r.oid+")'>آرڈر "+esc(r.on)+"</u>":""}${r.pn?" · <u onclick='showPur("+r.pid+")'>خرید رسید "+esc(r.pn)+"</u>":""}</small></div><div><span class="amt ${cash(r)<0?"neg":""}">${fm(r.a)}</span><button onclick="${r.bid?"askDelB("+r.bid+")":r.oid?"askDelO("+r.oid+")":r.pid?"askDelP("+r.pid+")":"askDel("+r.id+")"}" aria-label="حذف">✕</button></div></div>`).join("");
+}
+function askDel(id){if(window.__c===id){del(id);window.__c=0}else{window.__c=id;draw();const b=document.querySelector(`[onclick="askDel(${id})"]`);if(b){b.textContent="حذف؟ دوبارہ دبائیں";b.style.color="var(--red)"}}}
+function ledView(){
+ const m={};mine().forEach(r=>{if(r.n){m[r.n]=(m[r.n]||0)+bal(r)}});
+ const L=Object.entries(m).filter(([,v])=>Math.round(v)!==0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+ const get=L.filter(x=>x[1]>0).reduce((a,x)=>a+x[1],0),give=-L.filter(x=>x[1]<0).reduce((a,x)=>a+x[1],0);
+ let h=`<div class="grid"><div class="box"><small>ہم نے لینے ہیں</small><b class="pos">${fm(get)}</b></div><div class="box"><small>ہم نے دینے ہیں</small><b class="neg">${fm(give)}</b></div></div>`;
+ if(!L.length)return h+`<div class="empty">کسی کا ادھار باقی نہیں۔</div>`;
+const rw=([n,v])=>`<div class="row" style="--c:var(${v>0?"--grn":"--red"})"><div class="l"><b>${esc(n)}</b></div><span class="amt ${v>0?"pos":"neg"}">${fm(Math.abs(v))}</span></div>`;
+ const A=L.filter(x=>x[1]>0),B=L.filter(x=>x[1]<0);
+ return h+(A.length?`<div class="sec">ہم نے لینے ہیں (${A.length})</div>`+A.map(rw).join(""):"")+(B.length?`<div class="sec">ہم نے دینے ہیں (${B.length})</div>`+B.map(rw).join(""):"");
+}
+function sumView(){
+ const rows=mine().filter(r=>r.d.startsWith(S.month));
+ const wt=(t,i)=>rows.filter(r=>r.t===t&&r.i===i).reduce((a,r)=>a+r.w,0);
+ const net=sum(rows,"sale")-sum(rows,"buy")-sum(rows,"exp");
+ return `<label>مہینہ</label><input type="month" value="${S.month}" onchange="S.month=this.value;draw()" style="margin-bottom:10px">
+${stats(rows)}
+<div class="box" style="margin-bottom:8px"><small>فروخت − خرید − خرچہ (موٹا اندازہ)</small><b class="${net<0?"neg":"pos"}">${fm(net)}</b></div>
+<div class="grid"><div class="box"><small>سونا بکا (گرام)</small><b>${wt("sale","سونا").toFixed(2)}</b></div><div class="box"><small>چاندی بکی (گرام)</small><b>${wt("sale","چاندی").toFixed(2)}</b></div>
+<div class="box"><small>سونا خریدا (گرام)</small><b>${wt("buy","سونا").toFixed(2)}</b></div><div class="box"><small>چاندی خریدی (گرام)</small><b>${wt("buy","چاندی").toFixed(2)}</b></div></div>
+${breakdown(rows)}`;
+}
+function cp(){const t=document.getElementById("bk");t.select();try{navigator.clipboard.writeText(t.value);msg("نقل ہو گیا")}catch(e){document.execCommand&&document.execCommand("copy");msg("نقل ہو گیا")}}
+function rs(){try{const v=JSON.parse(document.getElementById("bk").value);if(Array.isArray(v)){S.rows=v}else if(v&&Array.isArray(v.rows)){S.rows=v.rows;S.bills=v.bills||[];S.orders=v.orders||[];S.pur=v.pur||[]}else throw 0;save();saveB();saveO();savePurs();draw();msg("بحال ہو گیا")}catch(e){msg("متن درست نہیں")}}
+function msg(t){const m=document.getElementById("msg");if(m)m.textContent=t}
+function mkRows(b){
+ S.rows.push({id:b.id,s:b.s,t:'sale',i:'سونا',w:b.tw,a:b.tot,pay:'cash',d:b.d,n:b.c,k:'b',cr:b.cash,bl:b.oid?b.tot-b.cash:b.left,bn:b.no,bid:b.id});
+ if(b.old>0&&!b.oid)S.rows.push({id:b.id+1,s:b.s,t:'buy',i:'سونا',w:b.ow||0,a:b.old,pay:'cash',d:b.d,n:b.c,k:'b',cr:0,bl:0,bn:b.no,bid:b.id});
+ b.lk=1;
+}
+function editBill(id){S.ed=S.bills.find(x=>x.id===id);if(!S.ed)return;S.vb=null;S.ctx=S.ed.oid?{adv:S.ed.adv||0,oid:S.ed.oid,no:S.ed.ono||''}:null;S.shop=S.ed.s;S.tab='bil';draw();window.scrollTo(0,0)}
+function fillEd(){const e=S.ed;if(!e)return;const s=(id,v)=>{document.getElementById(id).value=(v===0||v===undefined)?'':v};s('bn',e.no);s('bd',e.d);s('bc',e.c);s('bph',e.ph);s('bad',e.ad);s('br',e.rate);s('bq',e.q);s('bi',e.desc);s('bt',e.kt);s('bw',e.w);s('bg',e.ng);s('bx',e.x);s('bl',e.lab);s('bo',e.old);s('bk',e.cash)}
+function showBill(id){S.vb=id;S.tab='bil';draw();window.scrollTo(0,0)}
+function viewBill(b){
+ return `<div class='box' style='margin-bottom:10px'><b>${esc(SHOPS[b.s])}</b>${b.by&&b.by!=='old'?`<small style='color:var(--mute)'>✍ ${esc(b.by)}</small>`:''}`+billLines(b).map(l=>`<div style='display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:2px 0${['کل قیمت','بقایا رقم'].includes(l[0])?';font-weight:700':''}'><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('')+`</div><button class='small' onclick='cpText(billText(S.bills.find(x=>x.id===${b.id})))'>واٹس ایپ کے لیے نقل کریں</button><button class='small' onclick='editBill(${b.id})'>تبدیلی کریں</button><button class='small' onclick='S.vb=null;draw()'>بند کریں</button><span id='bm' style='color:var(--mute);font-size:13px'></span>`;
+}
+function saveB(){try{localStorage.setItem("hisab1b",JSON.stringify(S.bills))}catch(e){}}
+function bilView(){
+ if(S.vb){const vb=S.bills.find(x=>x.id===S.vb);if(vb)return viewBill(vb);S.vb=null}
+ const nb=S.bills.filter(b=>b.s===S.shop).length+1;
+ const list=S.bills.filter(b=>b.s===S.shop).sort((a,b)=>b.id-a.id).slice(0,20);
+ return `${S.ctx&&!S.ed?`<div class="box" style="margin-bottom:8px">آرڈر ${esc(S.ctx.no)} کا بل: بیعانہ اور جمع شدہ سونا خود شامل ہیں۔</div>`:""}${S.ed?`<div class="box" style="margin-bottom:8px">بل ${esc(S.ed.no)} میں تبدیلی ہو رہی ہے <button class="small" type="button" onclick="S.ed=null;S.ctx=null;draw()">منسوخ</button></div>`:""}<form onsubmit="return false">
+<div><label>بل نمبر</label><input id="bn" value="${nb}"></div>
+<div><label>تاریخ</label><input id="bd" type="date" value="${today()}"></div>
+<div><label>گاہک کا نام</label><input id="bc"></div>
+<div><label>فون نمبر</label><input id="bph" type="tel" inputmode="tel"></div>
+<div class="full"><label>پتہ</label><input id="bad"></div>
+<div class="full"><label>آج کا بھاؤ (فی گرام)</label><input id="br" type="number" inputmode="decimal" value="${S.rate}" oninput="calc()"></div>
+<div class="full" style="display:flex;gap:8px"><div style="width:22%"><label>تعداد</label><input id="bq" type="number" inputmode="numeric" oninput="calc()"></div><div style="flex:1"><label>زیور کی تفصیل</label><input id="bi" placeholder="انگوٹھی مردانہ" oninput="calc()"></div><div style="width:24%"><label>کیرٹ</label><input id="bt" list="kts" inputmode="decimal" oninput="calc()"><datalist id="kts"><option value="18"><option value="21"><option value="22"><option value="24"></datalist></div></div>
+<div><label>زیور وزن (گرام)</label><input id="bw" type="number" step="0.001" inputmode="decimal" oninput="calc()"></div>
+<div><label>کاٹ نگ وزن (گرام)</label><input id="bg" type="number" step="0.001" inputmode="decimal" oninput="calc()"></div>
+<div><label>ویسٹج وزن (گرام)</label><input id="bx" type="number" step="0.001" inputmode="decimal" oninput="calc()"></div>
+<div><label>مزدوری</label><input id="bl" type="number" inputmode="numeric" oninput="calc()"></div>
+<div><label>جمع پرانے سونے کی قیمت</label><input id="bo" type="number" inputmode="numeric" value="${S.oldv||''}" oninput="calc()"></div>
+<div><label>نقد وصول</label><input id="bk" type="number" inputmode="numeric" oninput="calc()"></div>
+</form>
+<div class="box" id="bp" style="margin-bottom:10px"></div>
+<button class="small" onclick="saveBill()">بل محفوظ کریں</button><button class="small" onclick="cpText(billText(billNow()))">واٹس ایپ کے لیے نقل کریں</button><span id="bm" style="color:var(--mute);font-size:13px"></span>
+<div style="margin-top:16px">${list.length?"<small style='color:var(--mute)'>پچھلے بل</small>":""}${list.map(b=>`<div class="row"><div class="l" style="cursor:pointer" onclick="showBill(${b.id})"><b>بل ${esc(b.no)}</b>${b.c?" · "+esc(b.c):""}<small>${b.d}${b.by&&b.by!=="old"?" · ✍ "+esc(b.by):""} · کل ${fm(b.tot)}${b.left>0?" · باقی "+fm(b.left):""}</small></div><div><button class="small" onclick="showBill(${b.id})">دیکھیں</button><button class="small" onclick="cpText(billText(S.bills.find(x=>x.id===${b.id})))">نقل</button><button onclick="askDelB(${b.id})" aria-label="حذف">✕</button></div></div>`).join("")}</div>`;
+}
+function billNow(){
+ const g=id=>document.getElementById(id).value,n=id=>parseFloat(g(id))||0;
+ const rate=n("br"),w=n("bw"),ng=n("bg"),x=n("bx"),tw=Math.max(0,w-ng)+x,gold=Math.round(tw*rate),lab=n("bl"),tot=gold+lab,old=n("bo"),adv=S.ctx?S.ctx.adv:0,rem=tot-old-adv,cash=n("bk");
+ return {s:S.shop,no:g("bn"),d:g("bd"),c:g("bc").trim(),ph:g("bph").trim(),ad:g("bad").trim(),rate,desc:g("bi").trim(),q:g("bq"),kt:g("bt"),w,ng,x,tw,gold,lab,tot,old,adv,oid:S.ctx?S.ctx.oid:null,ono:S.ctx?S.ctx.no:'',rem,cash,left:rem-cash,ow:S.oldnet||0};
+}
+function billLines(b){
+ const L=[["بل نمبر",b.no],["تاریخ",b.d]];
+ if(b.c)L.push(["نام",b.c]);
+ if(b.ph)L.push(["فون",b.ph]);
+ if(b.ad)L.push(["پتہ",b.ad]);
+ L.push(["آج کا بھاؤ فی گرام",fm(b.rate)],[(b.q?b.q+" عدد ":"")+(b.desc||"زیور")+(b.kt?" "+b.kt+"k":"")+" وزن",b.w.toFixed(3)],...(b.ng>0?[["کاٹ نگ وزن",b.ng.toFixed(3)],["خالص سونے کا وزن",(b.w-b.ng).toFixed(3)]]:[]),["ویسٹج وزن",b.x.toFixed(3)],["کل وزن",b.tw.toFixed(3)],["سونے کی قیمت",fm(b.gold)],["مزدوری",fm(b.lab)],["کل قیمت",fm(b.tot)],["جمع پرانے سونے کی قیمت",fm(b.old)],...(b.adv>0?[["بیعانہ جمع",fm(b.adv)]]:[]),["بقایا رقم",fm(b.rem)],["نقد وصول",fm(b.cash)]);
+ if(Math.round(b.left)!==0)L.push([b.left>0?"باقی ادھار":"گاہک کو واپس",fm(Math.abs(b.left))]);
+ return L;
+}
+function billText(b){return SHOPS[b.s]+"\n"+billLines(b).map(l=>l[0]+": "+l[1]).join("\n")}
+function calc(){
+ const b=billNow();if(b.rate>0)S.rate=b.rate;
+ const el=document.getElementById("bp");if(!el)return;
+ el.innerHTML=`<b>${SHOPS[S.shop]}</b>`+billLines(b).map((l,i)=>`<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:2px 0${["کل قیمت","بقایا رقم"].includes(l[0])?";font-weight:700":""}"><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join("");
+}
+function saveBill(){
+ const b=billNow();
+ if(!(b.tw>0&&b.rate>0)){bmsg("بھاؤ اور وزن لکھیں");return}
+ if(Math.round(b.left)>0&&!b.c){bmsg("باقی ادھار ہے، گاہک کا نام لکھیں");return}if(S.ed){b.id=S.ed.id;b.s=S.ed.s;b.ow=S.oldnet||S.ed.ow||0;S.bills=S.bills.map(x=>x.id===b.id?b:x);S.rows=S.rows.filter(r=>r.bid!==b.id);S.ed=null;S.vb=b.id}else{b.id=Date.now();S.bills.push(b)}S.oldv='';S.oldnet=0;mkRows(b);if(b.oid){const o=S.orders.find(x=>x.id===b.oid);if(o){o.st='done';o.bill=b.id;saveO()}}S.ctx=null;save();saveB();draw();bmsg("بل محفوظ ہو گیا");
+}
+function bmsg(t){const m=document.getElementById("bm");if(m)m.textContent=t}
+function cpText(t){try{navigator.clipboard.writeText(t);bmsg("نقل ہو گیا")}catch(e){bmsg("نقل نہیں ہو سکا")}}
+function askDelB(id){if(window.__cb===id){S.bills=S.bills.filter(b=>b.id!==id);S.rows=S.rows.filter(r=>r.bid!==id);S.orders.forEach(o=>{if(o.bill===id){o.st='open';delete o.bill}});saveO();save();saveB();window.__cb=0;draw()}else{window.__cb=id;const b=document.querySelector(`[onclick="askDelB(${id})"]`);if(b){b.textContent="حذف؟ دوبارہ دبائیں";b.style.color="var(--red)"}}}
+const QB=['تخمینہ کل قیمت','بقایا (تخمینہ)'];
+const kv=(L,B)=>L.map(l=>`<div style='display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:2px 0${B.includes(l[0])?';font-weight:700':''}'><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('');
+function saveO(){try{localStorage.setItem('hisab1o',JSON.stringify(S.orders))}catch(e){}}
+function ordRows(o){
+ if(o.adv>0)S.rows.push({id:o.id,s:o.s,t:'rec',i:'بیعانہ',w:0,a:o.adv,pay:'cash',d:o.d,n:o.c,oid:o.id,on:o.no});
+ if(o.old>0)S.rows.push({id:o.id+1,s:o.s,t:'buy',i:'سونا',w:o.ow||0,a:o.old,pay:'udhaar',d:o.d,n:o.c,oid:o.id,on:o.no});
+}
+function orderNow(){
+ const g=id=>document.getElementById(id).value,n=id=>parseFloat(g(id))||0;
+ const rate=n('qr'),w=n('qw'),x=n('qx'),tw=w+x,gold=Math.round(tw*rate),lab=n('ql'),est=gold+lab,adv=n('qa'),old=n('qo'),dep=adv+old;
+ return {s:S.shop,no:g('qn'),d:g('qd'),due:g('qe'),c:g('qc').trim(),ph:g('qp').trim(),ad:g('qad').trim(),desc:g('qi').trim(),q:g('qq'),kt:g('qt'),w,x,tw,rate,gold,lab,est,adv,old,ow:n('qv'),dep,rem:est-dep,st:'open'};
+}
+function orderLines(o){
+ const L=[['آرڈر نمبر',o.no],['تاریخ',o.d]];
+ if(o.due)L.push(['ڈیلیوری کی تاریخ',o.due]);
+ if(o.c)L.push(['نام',o.c]);
+ if(o.ph)L.push(['فون',o.ph]);
+ if(o.ad)L.push(['پتہ',o.ad]);
+ if(o.desc||o.q)L.push(['زیور',((o.q?o.q+' عدد ':'')+o.desc+(o.kt?' '+o.kt+'k':'')).trim()]);
+ L.push(['بھاؤ فی گرام',fm(o.rate)],['تخمینی وزن',o.w.toFixed(3)],['ویسٹج وزن',o.x.toFixed(3)],['کل وزن',o.tw.toFixed(3)],['سونے کی قیمت',fm(o.gold)],['مزدوری',fm(o.lab)],['تخمینہ کل قیمت',fm(o.est)],['بیعانہ نقد',fm(o.adv)],['جمع پرانے سونے کی قیمت',fm(o.old)],['کل جمع شدہ',fm(o.dep)],['بقایا (تخمینہ)',fm(o.rem)]);
+ return L;
+}
+function orderText(o){return SHOPS[o.s]+'\nآرڈر کی رسید\n'+orderLines(o).map(l=>l[0]+': '+l[1]).join('\n')+'\nحتمی قیمت تیار زیور کے وزن کے مطابق ہوگی'}
+function qcalc(){
+ const o=orderNow();if(o.rate>0)S.rate=o.rate;
+ const el=document.getElementById('qpv');if(el)el.innerHTML='<b>'+esc(SHOPS[S.shop])+' – آرڈر کا تخمینہ</b>'+kv(orderLines(o),QB);
+}
+function fillQ(){
+ const s=(id,v)=>{document.getElementById(id).value=(v===0||v===undefined)?'':v};
+ if(S.ovold&&!S.eo){const v=S.ovold;s('qo',v.v);s('qv',v.w);s('qc',v.c);s('qp',v.ph);s('qad',v.ad);if(v.rate)s('qr',v.rate);S.ovold=null;return}
+ const o=S.eo;if(!o)return;
+ s('qn',o.no);s('qd',o.d);s('qe',o.due);s('qp',o.ph);s('qad',o.ad);s('qc',o.c);s('qq',o.q);s('qi',o.desc);s('qt',o.kt);s('qw',o.w);s('qx',o.x);s('qr',o.rate);s('ql',o.lab);s('qa',o.adv);s('qo',o.old);s('qv',o.ow);
+}
+function fillPre(){if(!S.pre)return;const t=S.ed;S.ed=S.pre;fillEd();S.ed=t;S.pre=null}
+function toOrder(){const o=oldNow(),c=oldCust();S.ovold={v:o.val,w:o.net,c:c.name,ph:c.mob,ad:c.addr,rate:o.rate};S.eo=null;S.ov=null;S.tab='ord';draw()}
+function showOrder(id){S.ov=id;S.tab='ord';draw();window.scrollTo(0,0)}
+function editOrder(id){const o=S.orders.find(x=>x.id===id);if(!o||o.st==='done')return;S.shop=o.s;S.eo=o;S.ov=null;S.tab='ord';draw();window.scrollTo(0,0)}
+function orderToBill(id){const o=S.orders.find(x=>x.id===id);if(!o)return;S.shop=o.s;S.ov=null;S.ed=null;S.vb=null;S.ctx={adv:o.adv,oid:o.id,no:o.no};S.oldnet=o.ow||0;S.pre={no:String(S.bills.filter(b=>b.s===o.s).length+1),d:today(),c:o.c,ph:o.ph,ad:o.ad,rate:o.rate,q:o.q,kt:o.kt,desc:o.desc,w:o.w,x:o.x,lab:o.lab,old:o.old,cash:0};S.tab='bil';draw();window.scrollTo(0,0)}
+function saveOrder(){
+ const o=orderNow();
+ if(!o.c){bmsg('گاہک کا نام لکھیں');return}
+ if(!(o.tw>0&&o.rate>0)){bmsg('بھاؤ اور وزن لکھیں');return}
+ if(S.eo){o.id=S.eo.id;S.orders=S.orders.map(x=>x.id===o.id?o:x);S.rows=S.rows.filter(r=>r.oid!==o.id);S.eo=null}else{o.id=Date.now();S.orders.push(o)}
+ ordRows(o);S.rate=o.rate;save();saveO();S.ov=o.id;draw();bmsg('آرڈر محفوظ ہو گیا');
+}
+function askDelO(id){
+ const o=S.orders.find(x=>x.id===id);if(!o)return;
+ const b=document.querySelector(`[onclick="askDelO(${id})"]`);
+ if(o.st==='done'){if(b){b.textContent='پہلے بل حذف کریں';b.style.color='var(--red)'}return}
+ if(window.__co===id){S.orders=S.orders.filter(x=>x.id!==id);S.rows=S.rows.filter(r=>r.oid!==id);save();saveO();window.__co=0;draw()}
+ else{window.__co=id;if(b){b.textContent='حذف؟ دوبارہ دبائیں';b.style.color='var(--red)'}}
+}
+function viewOrder(o){
+ return `<div class='box' style='margin-bottom:10px'><b>${esc(SHOPS[o.s])} – آرڈر ${o.st==='done'?'(حوالے ہو چکا)':'(کھلا)'}</b>`+kv(orderLines(o),QB)+`</div>`+(o.st==='done'?`<button class='small' onclick='showBill(${o.bill})'>بل دیکھیں</button>`:`<button class='small' onclick='orderToBill(${o.id})'>زیور تیار ہے: بل بنائیں</button><button class='small' onclick='editOrder(${o.id})'>تبدیلی کریں</button>`)+`<button class='small' onclick='cpText(orderText(S.orders.find(x=>x.id===${o.id})))'>واٹس ایپ کے لیے نقل کریں</button><button class='small' onclick='S.ov=null;draw()'>بند کریں</button><span id='bm' style='color:var(--mute);font-size:13px'></span>`;
+}
+function ordView(){
+ if(S.ov){const o=S.orders.find(x=>x.id===S.ov);if(o)return viewOrder(o);S.ov=null}
+ const all=S.orders.filter(o=>o.s===S.shop),nb=all.length+1;
+ const open=all.filter(o=>o.st!=='done').sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+ const done=all.filter(o=>o.st==='done').sort((a,b)=>b.id-a.id).slice(0,15);
+ const mk=l=>l.map(o=>`<div class='row'><div class='l' style='cursor:pointer' onclick='showOrder(${o.id})'><b>آرڈر ${esc(o.no)}</b> · ${esc(o.c)}<small>${o.by&&o.by!=='old'?'✍ '+esc(o.by)+' · ':''}${esc(o.desc)}${o.due?' · ڈیلیوری '+o.due:''}${o.st==='done'?'':' · بقایا '+fm(o.rem)}</small></div><div><button class='small' onclick='showOrder(${o.id})'>دیکھیں</button><button onclick='askDelO(${o.id})' aria-label='حذف'>✕</button></div></div>`).join('');
+ return `${S.eo?`<div class='box' style='margin-bottom:8px'>آرڈر ${esc(S.eo.no)} میں تبدیلی ہو رہی ہے</div>`:''}<form onsubmit='return false'>
+<div><label>آرڈر نمبر</label><input id='qn' value='${nb}'></div>
+<div><label>تاریخ</label><input id='qd' type='date' value='${today()}'></div>
+<div><label>ڈیلیوری کی تاریخ</label><input id='qe' type='date'></div>
+<div><label>فون</label><input id='qp' type='tel' inputmode='tel'></div>
+<div class='full'><label>گاہک کا نام</label><input id='qc'></div>
+<div class='full'><label>پتہ</label><input id='qad'></div>
+<div class='full' style='display:flex;gap:8px'><div style='width:22%'><label>تعداد</label><input id='qq' type='number' inputmode='numeric' oninput='qcalc()'></div><div style='flex:1'><label>زیور کی تفصیل</label><input id='qi' placeholder='چوڑیاں' oninput='qcalc()'></div><div style='width:24%'><label>کیرٹ</label><input id='qt' list='kts' inputmode='decimal' oninput='qcalc()'></div></div>
+<div><label>تخمینی وزن (گرام)</label><input id='qw' type='number' step='0.001' inputmode='decimal' oninput='qcalc()'></div>
+<div><label>ویسٹج وزن (گرام)</label><input id='qx' type='number' step='0.001' inputmode='decimal' oninput='qcalc()'></div>
+<div><label>آج کا بھاؤ (فی گرام)</label><input id='qr' type='number' inputmode='decimal' value='${S.rate}' oninput='qcalc()'></div>
+<div><label>مزدوری</label><input id='ql' type='number' inputmode='numeric' oninput='qcalc()'></div>
+<div><label>بیعانہ نقد</label><input id='qa' type='number' inputmode='numeric' oninput='qcalc()'></div>
+<div><label>جمع پرانے سونے کی قیمت</label><input id='qo' type='number' inputmode='numeric' oninput='qcalc()'></div>
+<div class='full'><label>پرانے سونے کا وزن (گرام، اگر جمع کرایا)</label><input id='qv' type='number' step='0.001' inputmode='decimal' oninput='qcalc()'></div>
+</form>
+<div class='box' id='qpv' style='margin-bottom:10px'></div>
+<button class='small' onclick='saveOrder()'>${S.eo?'تبدیلی محفوظ کریں':'آرڈر محفوظ کریں'}</button><button class='small' onclick='cpText(orderText(orderNow()))'>واٹس ایپ کے لیے نقل کریں</button>${S.eo?`<button class='small' onclick='S.ov=S.eo.id;S.eo=null;draw()'>منسوخ</button>`:''}<span id='bm' style='color:var(--mute);font-size:13px'></span>
+<div style='margin-top:16px'>${open.length?`<small style='color:var(--mute)'>کھلے آرڈر (ڈیلیوری کی تاریخ کے مطابق)</small>`+mk(open):''}${done.length?`<small style='color:var(--mute)'>حوالے ہو چکے آرڈر</small>`+mk(done):''}</div>`;
+}
+function oldView(){
+ if(S.vp){const p=S.pur.find(x=>x.id===S.vp);if(p)return viewPur(p);S.vp=null}
+ return `${S.ep?`<div class='box' style='margin-bottom:8px'>رسید ${esc(S.ep.no)} میں تبدیلی ہو رہی ہے <button class='small' type='button' onclick='S.vp=S.ep.id;S.ep=null;draw()'>منسوخ</button></div>`:''}<form onsubmit='return false'>
+<div><label>تاریخ</label><input id='od' type='date' value='${today()}'></div>
+<div><label>آج کا بھاؤ (فی گرام)</label><input id='or' type='number' inputmode='decimal' value='${S.rate}' oninput='oc(1)'></div>
+<div class='full'><label>پرانے زیور کی تفصیل</label><input id='oi' placeholder='پرانی انگوٹھی' oninput='oc(0)'></div>
+<div><label>وزن (گرام)</label><input id='ow' type='number' step='0.001' inputmode='decimal' oninput='oc(1)'></div>
+<div><label>کاٹ کا حساب (ملی گرام فی گرام)</label><input id='om' type='number' inputmode='decimal' value='200' oninput='oc(1)'></div>
+<div><label>کاٹ (گرام)</label><input id='ok' type='number' step='0.001' inputmode='decimal' oninput='oc(2)'></div>
+<div><label>خالص سونے کا وزن (گرام)</label><input id='on' type='number' step='0.001' inputmode='decimal' oninput='oc(3)'></div>
+<div class='full'><b>پرانا سونا بیچنے والے کی شناخت</b></div>
+<div><label>خرید رسید نمبر</label><input id='un' value='${S.pur.filter(p=>p.s===S.shop).length+1}'></div>
+<div><label>نقد ادا (خالی ہو تو پوری رقم)</label><input id='upd' type='number' inputmode='numeric'></div>
+<div class='full'><label>پورا نام</label><input id='uname'></div>
+<div><label>موبائل نمبر</label><input id='umob' type='tel' inputmode='tel'></div>
+<div><label>شناختی کارڈ نمبر</label><input id='ucnic' inputmode='numeric' placeholder='12345-1234567-1'></div>
+<div class='full'><label>پتہ</label><input id='uaddr'></div>
+<div><label>شناختی کارڈ تصویر (سامنے)</label><input id='uf' type='file' accept='image/*'></div>
+<div><label>شناختی کارڈ تصویر (پیچھے)</label><input id='ub' type='file' accept='image/*'></div>
+<div class='full'><b>گواہ</b></div>
+<div class='full'><label>گواہ کا نام</label><input id='uwn'></div>
+<div><label>گواہ کا شناختی کارڈ نمبر</label><input id='uwc' inputmode='numeric'></div>
+<div><label>گواہ کا موبائل</label><input id='uwm' type='tel' inputmode='tel'></div>
+</form>
+<div class='box' id='op' style='margin-bottom:10px'></div>
+<button class='small' onclick='toBill()'>بل میں پرانے سونے کی قیمت ڈالیں</button><button class='small' onclick='toOrder()'>آرڈر میں ڈالیں</button><button class='small' onclick='savePur()' style='font-weight:700'>${S.ep?'تبدیلی محفوظ کریں':'خریداری رسید محفوظ کریں'}</button><button class='small' onclick='cpText(oldText())'>نقل کریں</button><span id='bm' style='color:var(--mute);font-size:13px'></span>
+<div style='color:var(--mute);font-size:13px;margin-top:10px'>کاٹ زیور کے مطابق بدل سکتی ہے: ملی گرام فی گرام بدل دیں، یا کاٹ اور خالص وزن خود لکھ دیں۔</div>${purList()}`;
+}
+function oldNow(){
+ const g=id=>document.getElementById(id).value,n=id=>parseFloat(g(id))||0;
+ const rate=n('or'),net=n('on');
+ return {d:g('od'),rate,desc:g('oi').trim(),w:n('ow'),kat:n('ok'),net,val:Math.round(net*rate)};
+}
+function oldLines(o){return [['تاریخ',o.d],['آج کا بھاؤ فی گرام',fm(o.rate)],[(o.desc||'پرانا زیور')+' وزن',o.w.toFixed(3)],['کاٹ',o.kat.toFixed(3)],['خالص سونے کا وزن',o.net.toFixed(3)],['سونے کی قیمت',fm(o.val)]]}
+function oldText(){return SHOPS[S.shop]+'\nپرانے سونے کا حساب\n'+oldLines(oldNow()).map(l=>l[0]+': '+l[1]).join('\n')}
+function oc(l){
+ const g=id=>document.getElementById(id),n=id=>parseFloat(g(id).value)||0;
+ if(l===1)g('ok').value=(Math.round(n('ow')*n('om')/10)/100).toFixed(3);
+ if(l>=1&&l<=2)g('on').value=Math.max(0,Math.floor((n('ow')-n('ok'))*100+1e-6)/100).toFixed(3);
+ const o=oldNow();if(o.rate>0)S.rate=o.rate;
+ g('op').innerHTML='<b>'+esc(SHOPS[S.shop])+' – پرانے سونے کا حساب</b>'+oldLines(o).map(x=>`<div style='display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:2px 0${x[0]==='سونے کی قیمت'?';font-weight:700':''}'><span>${esc(x[0])}</span><span>${esc(x[1])}</span></div>`).join('');
+}
+let _db=null;
+function idb(){return new Promise((res,rej)=>{if(_db)return res(_db);try{const q=indexedDB.open('hisab-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>{_db=q.result;res(_db)};q.onerror=()=>rej(q.error)}catch(e){rej(e)}})}
+const IDB={
+ put:(k,v)=>idb().then(d=>new Promise((res,rej)=>{const t=d.transaction('i','readwrite');t.objectStore('i').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})),
+ get:k=>idb().then(d=>new Promise((res,rej)=>{const q=d.transaction('i').objectStore('i').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})),
+ del:k=>idb().then(d=>new Promise((res,rej)=>{const t=d.transaction('i','readwrite');t.objectStore('i').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)}))
+};
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.7))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function savePurs(){try{localStorage.setItem('hisab1p',JSON.stringify(S.pur))}catch(e){}}
+const DECL='اقرار: میں نے مذکورہ سونا اپنی ملکیت اور اپنی مرضی سے فروخت کیا ہے۔';
+function purNow(){
+ const g=id=>document.getElementById(id).value.trim(),o=oldNow(),val=o.val;
+ return {s:S.shop,no:g('un'),d:o.d,rate:o.rate,desc:o.desc,w:o.w,mg:parseFloat(g('om'))||0,kat:o.kat,net:o.net,val,paid:g('upd')===''?val:(parseFloat(g('upd'))||0),name:g('uname'),mob:g('umob'),cnic:g('ucnic'),addr:g('uaddr'),wn:g('uwn'),wc:g('uwc'),wm:g('uwm')};
+}
+function purLines(p){
+ const L=[['خریداری رسید نمبر',p.no],['تاریخ',p.d],['فروخت کنندہ کا نام',p.name],['موبائل نمبر',p.mob],['شناختی کارڈ نمبر',p.cnic]];
+ if(p.addr)L.push(['پتہ',p.addr]);
+ L.push(['آج کا بھاؤ فی گرام',fm(p.rate)],[(p.desc||'پرانا زیور')+' وزن',p.w.toFixed(3)],['کاٹ',p.kat.toFixed(3)],['خالص سونے کا وزن',p.net.toFixed(3)],['سونے کی قیمت',fm(p.val)],['نقد ادا',fm(p.paid)]);
+ if(Math.round(p.val-p.paid)!==0)L.push(['باقی دینا',fm(p.val-p.paid)]);
+ L.push(['گواہ کا نام',p.wn]);
+ if(p.wc)L.push(['گواہ کا شناختی کارڈ',p.wc]);
+ if(p.wm)L.push(['گواہ کا موبائل',p.wm]);
+ return L;
+}
+function purText(p){return SHOPS[p.s]+'\nپرانے سونے کی خریداری رسید\n'+purLines(p).map(l=>l[0]+': '+l[1]).join('\n')+'\n'+DECL}
+function viewPur(p){
+ const im=(k,t)=>p.img&&p.img[k]?`<div style='margin-top:8px'><small style='color:var(--mute)'>${t}</small><img id='pi${k}' alt='' style='display:block;max-width:100%;border-radius:8px'></div>`:'';
+ return `<div class='box' style='margin-bottom:10px'><b>${esc(SHOPS[p.s])} – پرانے سونے کی خریداری رسید</b>`+kv(purLines(p),['سونے کی قیمت','نقد ادا'])+`<div style='margin-top:8px;color:var(--mute);font-size:13px'>${DECL}</div>`+im('f','شناختی کارڈ (سامنے)')+im('b','شناختی کارڈ (پیچھے)')+`</div><button class='small' onclick='cpText(purText(S.pur.find(x=>x.id===${p.id})))'>واٹس ایپ کے لیے نقل کریں</button><button class='small' onclick='editPur(${p.id})'>تبدیلی کریں</button><button class='small' onclick='S.vp=null;draw()'>بند کریں</button><span id='bm' style='color:var(--mute);font-size:13px'></span>`;
+}
+function showImgs(){const p=S.pur.find(x=>x.id===S.vp);if(!p||!p.img)return;['f','b'].forEach(k=>{if(p.img[k])IDB.get(p.id+k).then(u=>{const e=document.getElementById('pi'+k);if(e&&u)e.src=u}).catch(()=>{})})}
+function purList(){
+ const L=S.pur.filter(p=>p.s===S.shop).sort((a,b)=>b.id-a.id).slice(0,20);
+ if(!L.length)return '';
+ return `<div style='margin-top:16px'><small style='color:var(--mute)'>پرانا سونا خریداری رسیدیں</small>`+L.map(p=>`<div class='row'><div class='l' style='cursor:pointer' onclick='showPur(${p.id})'><b>رسید ${esc(p.no)}</b> · ${esc(p.name)}<small>${p.d} · ${fm(p.val)}${p.by&&p.by!=='old'?' · ✍ '+esc(p.by):''}</small></div><div><button class='small' onclick='showPur(${p.id})'>دیکھیں</button><button onclick='askDelP(${p.id})' aria-label='حذف'>✕</button></div></div>`).join('')+`</div>`;
+}
+function showPur(id){S.vp=id;S.tab='old';draw();window.scrollTo(0,0)}
+function editPur(id){const p=S.pur.find(x=>x.id===id);if(!p)return;S.shop=p.s;S.ep=p;S.vp=null;S.tab='old';draw();window.scrollTo(0,0)}
+function fillU(){
+ const p=S.ep;if(!p)return;
+ const s=(id,v)=>{document.getElementById(id).value=(v===0||v===undefined)?'':v};
+ s('od',p.d);s('or',p.rate);s('oi',p.desc);s('ow',p.w);s('om',p.mg);s('ok',p.kat.toFixed(3));s('on',p.net.toFixed(3));s('un',p.no);s('uname',p.name);s('umob',p.mob);s('ucnic',p.cnic);s('uaddr',p.addr);s('uwn',p.wn);s('uwc',p.wc);s('uwm',p.wm);s('upd',p.paid===p.val?'':p.paid);
+}
+async function savePur(){
+ const p=purNow();
+ if(!(p.val>0)){bmsg('بھاؤ اور وزن لکھیں');return}
+ if(!p.name||!p.mob||!p.cnic){bmsg('نام، موبائل اور شناختی کارڈ نمبر ضروری ہیں');return}
+ if(!p.wn){bmsg('گواہ کا نام ضروری ہے');return}
+ p.id=S.ep?S.ep.id:Date.now();
+ p.img=S.ep&&S.ep.img?{f:S.ep.img.f,b:S.ep.img.b}:{f:0,b:0};
+ let bad=false;
+ for(const [k,el] of [['f','uf'],['b','ub']]){const f=document.getElementById(el).files[0];if(f){try{await IDB.put(p.id+k,await shrink(f));p.img[k]=1}catch(e){bad=true}}}
+ if(S.ep){S.pur=S.pur.map(x=>x.id===p.id?p:x);S.rows=S.rows.filter(r=>r.pid!==p.id);S.ep=null}else S.pur.push(p);
+ S.rows.push({id:p.id,s:p.s,t:'buy',i:'سونا',w:p.net,a:p.val,pay:'cash',d:p.d,n:p.name,k:'b',cr:-p.paid,bl:-(p.val-p.paid),pn:p.no,pid:p.id});
+ if(p.rate>0)S.rate=p.rate;
+ save();savePurs();S.vp=p.id;draw();bmsg(bad?'رسید محفوظ ہو گئی، مگر تصویر محفوظ نہیں ہو سکی':'رسید محفوظ ہو گئی');
+}
+function askDelP(id){
+ const b=document.querySelector(`[onclick="askDelP(${id})"]`);
+ if(window.__cp===id){const p=S.pur.find(x=>x.id===id);S.pur=S.pur.filter(x=>x.id!==id);S.rows=S.rows.filter(r=>r.pid!==id);if(p&&p.img)['f','b'].forEach(k=>{if(p.img[k])IDB.del(id+k).catch(()=>{})});save();savePurs();window.__cp=0;draw()}
+ else{window.__cp=id;if(b){b.textContent='حذف؟ دوبارہ دبائیں';b.style.color='var(--red)'}}
+}
+function oldCust(){const g=id=>document.getElementById(id).value.trim();return {name:g('uname'),mob:g('umob'),addr:g('uaddr')}}
+function toBill(){const o=oldNow(),c=oldCust();S.oldv=o.val||'';S.oldnet=o.net;S.pre={no:String(S.bills.filter(b=>b.s===S.shop).length+1),d:today(),c:c.name,ph:c.mob,ad:c.addr,rate:o.rate,old:o.val};S.tab='bil';draw()}
+
+function breakdown(rows){
+ const by=Object.keys(TYPES).map(k=>{const R=rows.filter(r=>r.t===k);return{k,n:R.length,s:R.reduce((a,r)=>a+r.a,0),u:k==="rec"?0:R.filter(r=>r.pay==="udhaar").reduce((a,r)=>a+r.a,0)}}).filter(x=>x.n);
+ const mx=Math.max(1,...by.map(x=>x.s));
+ const bar=x=>`<div class="box" style="--c:var(${TC[x.k]});margin-bottom:8px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px;color:var(--c)">${TYPES[x.k]} (${x.n})</b><b>${fm(x.s)}</b></div><div class="bar"><i style="width:${Math.round(x.s/mx*100)}%"></i></div>${x.u?`<small>اس میں ادھار: ${fm(x.u)}</small>`:""}</div>`;
+ const sl=ITEMS.map(i=>[i,rows.filter(r=>r.t==="sale"&&r.i===i).reduce((a,r)=>a+r.a,0)]).filter(x=>x[1]);
+ return `<div class="sec">قسم کے لحاظ سے</div>`+(by.length?by.map(bar).join(""):`<div class="empty">اس مہینے کوئی اندراج نہیں</div>`)+(sl.length?`<div class="sec">فروخت: چیز کے لحاظ سے</div><div class="box">${kv(sl.map(x=>[x[0],fm(x[1])]),[])}</div>`:"");
+}
+// ---- Login, cloud, dashboard ----
+const COLS=["rows","bills","orders","pur"],vv=id=>document.getElementById(id).value;
+let CF={},AU=null,DK=null,ME=null,tok=null,tc=null,pend=false,timer=null,need=false,rev=0,merging=false,busy=false,SNAP={};
+try{CF=JSON.parse(localStorage.getItem("hisabcfg")||"{}")}catch(e){}
+try{AU=JSON.parse(localStorage.getItem("hisabau")||"null")}catch(e){}
+const cfSave=()=>{try{localStorage.setItem("hisabcfg",JSON.stringify(CF))}catch(e){}},auSave=()=>{try{localStorage.setItem("hisabau",JSON.stringify(AU))}catch(e){}};
+//CRYPTO-START
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{u=new Uint8Array(u);let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kek(pw,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function wrap(dk,pw){const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));const w=await crypto.subtle.encrypt({name:"AES-GCM",iv:i},await kek(pw,s),await crypto.subtle.exportKey("raw",dk));return{s:b64(s),i:b64(i),w:b64(w)}}
+async function unwrap(u,pw){const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(u.i)},await kek(pw,ub(u.s)),ub(u.w));return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["encrypt","decrypt"])}
+function mergeCols(S,d,B){for(const c of COLS){const L=S[c],R=d[c]||[],li=new Set(L.map(x=>x.id)),ri=new Set(R.map(x=>x.id)),b=new Set(B[c]||[]);S[c]=L.filter(x=>ri.has(x.id)||!b.has(x.id)).concat(R.filter(x=>!li.has(x.id)&&!b.has(x.id)))}}
+//CRYPTO-END
+function stampBy(){if(merging||!ME)return;const n=Date.now();for(const c of COLS)S[c].forEach(x=>{if(x.by===undefined){x.by=ME;x.at=n}})}
+const ids=()=>JSON.stringify(COLS.map(c=>S[c].map(x=>x.id)));
+async function mergeIn(d){const h=ids();mergeCols(S,d,CF.base||{});SNAP=Object.fromEntries(COLS.map(c=>[c,S[c].map(x=>x.id)]));
+ for(const k in d.imgs||{}){try{if(!await IDB.get(k))await IDB.put(k,d.imgs[k])}catch(e){}}
+ merging=true;save();saveB();saveO();savePurs();merging=false;
+ if(h!==ids()&&S.sel&&["dash","rec","led","sum"].includes(S.tab)&&!document.getElementById("pn").innerHTML)draw()}
+async function bundle(){const imgs={};for(const p of S.pur)for(const k of["f","b"])if(p.img&&p.img[k]){try{const u=await IDB.get(p.id+k);if(u)imgs[p.id+k]=u}catch(e){}}
+ SNAP=Object.fromEntries(COLS.map(c=>[c,S[c].map(x=>x.id)]));
+ const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},DK,enc.encode(JSON.stringify({rows:S.rows,bills:S.bills,orders:S.orders,pur:S.pur,imgs})));
+ return JSON.stringify({v:3,auth:AU,iv:b64(iv),ct:b64(ct)})}
+async function absorb(txt){const c=JSON.parse(txt);if(c.rows)return mergeIn(c);if(!c.ct)throw 0;
+ if(c.auth&&(!AU||c.auth.t>AU.t)){AU=c.auth;auSave();if(ME&&!AU.users.some(u=>u.id===ME)){logout();throw 0}}
+ await mergeIn(JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(c.iv)},DK,ub(c.ct)))))}
+function stamp(r0){CF.base=SNAP;CF.last=new Date().toLocaleString("en-GB");pend=rev!==r0;cfSave();cloudBtn()}
+function dirty(){if(merging)return;rev++;pend=true;cloudBtn();if(CF.auto&&ME){clearTimeout(timer);timer=setTimeout(autoUp,4000)}}
+function autoUp(){if(!pend||!CF.cid||!CF.last)return;if(tok)sync();else need=true}
+document.addEventListener("click",()=>{if(need&&!tok){need=false;sync()}});
+function pull(){if(!ME||busy||pend||!CF.auto||!CF.last)return;if(!tok){need=true;return}
+ busy=true;const r0=rev;(async()=>{try{const id=await dfind();if(id){await absorb(await dget(id));CF.base=SNAP;if(rev===r0)pend=false;cfSave();cloudBtn()}}catch(e){}busy=false})()}
+setInterval(()=>{if(!document.hidden)pull()},45000);
+function cloudBtn(){const b=document.getElementById("cl");if(!b)return;const w=pend&&CF.last;b.className="cloud"+(w?" warn":CF.last?" ok":"");b.textContent=w?"☁ Sync pending":CF.last?"☁ Synced":"☁ Cloud"}
+function cmsg(t){const m=document.getElementById("cm");if(m)m.textContent=t}
+function gmsg(t){const m=document.getElementById("gm");if(m)m.textContent=t}
+function closeCloud(){document.getElementById("pn").innerHTML=""}
+// Google Drive
+function gtok(cb){
+ if(tok)return cb();
+ if(!CF.cid)return cmsg("Enter the Google Client ID first")||gmsg("Enter the Google Client ID first");
+ if(!/^https?:/.test(location.protocol))return cmsg("Drive needs this page to be opened from an https address. Use file backup instead.")||gmsg("Drive needs an https address. Use a backup file instead.");
+ const go=()=>{tc=tc||google.accounts.oauth2.initTokenClient({client_id:CF.cid,scope:"https://www.googleapis.com/auth/drive.appdata",callback:r=>{if(r.access_token){tok=r.access_token;setTimeout(()=>{tok=null},3300000);cb()}else cmsg("Google sign-in failed")}});tc.requestAccessToken()};
+ if(window.google&&google.accounts)go();else{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=go;s.onerror=()=>{cmsg("No internet");gmsg("No internet")};document.head.appendChild(s)}
+}
+async function dapi(u,o){const r=await fetch(u,{...o,headers:{Authorization:"Bearer "+tok,...(o&&o.headers)}});if(!r.ok)throw new Error(r.status);return r}
+async function dfind(){const j=await(await dapi("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q="+encodeURIComponent("name='hisab-backup.json'"))).json();return j.files&&j.files[0]&&j.files[0].id}
+const dget=id=>dapi("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media").then(r=>r.text());
+const dver=async id=>(await(await dapi("https://www.googleapis.com/drive/v3/files/"+id+"?fields=version")).json()).version;
+function sync(){if(!ME||busy)return;gtok(async()=>{busy=true;let ok=false;try{cmsg("Syncing…");
+ for(let n=0;n<4;n++){const id=await dfind(),v1=id&&await dver(id);if(id)await absorb(await dget(id));
+  const r0=rev,body=await bundle();
+  if(id){if(await dver(id)!==v1)continue;await dapi("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body})}
+  else{const bd="hb"+Date.now();await dapi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+bd},body:`--${bd}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({name:"hisab-backup.json",parents:["appDataFolder"]})}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`})}
+  if(CF.auto===undefined)CF.auto=true;stamp(r0);ok=true;break}
+ cmsg(ok?"Synced ✓ "+CF.last:"Someone else is saving right now. Tap Sync again.")}catch(e){cmsg("Sync failed ("+(e.message||"error")+")")}
+ busy=false;if(pend&&CF.auto)setTimeout(autoUp,3000)})}
+function gRestore(){CF.cid=vv("gc").trim();cfSave();tc=null;gtok(async()=>{try{const id=await dfind();if(!id)return gmsg("No backup found in this Google account");adopt(await dget(id))}catch(e){gmsg("Could not read Drive")}})}
+function fRestore(f){if(f)f.text().then(adopt).catch(()=>gmsg("Invalid file"))}
+function adopt(txt){try{const c=JSON.parse(txt);if(!c.auth)throw 0;AU=c.auth;auSave();S.pending=txt;gate()}catch(e){gmsg("This backup has no accounts")}}
+// Auth
+function setupHtml(){return `<div class="wrap" dir="ltr" style="font-family:system-ui,sans-serif;text-align:left"><h2>Create Admin account</h2><p style="color:var(--mute)">This is the first login. You can add more users later from ☁ settings. Password: min 6 characters.</p><div class="box" style="margin-bottom:8px"><label>Admin ID</label><input id="si0" value="admin" autocapitalize="none"><label>Password</label><input id="sp0" type="password"></div><button class="go" style="width:100%" onclick="setup()">Create account</button><div id="gm" style="color:var(--red);min-height:26px"></div><div class="sec">Already set up on another device?</div><label>Google Client ID</label><input id="gc" value="${esc(CF.cid||"")}"><button class="small" onclick="gRestore()">Restore from Google Drive</button><label class="small" style="display:inline-block">Restore from backup file<input type="file" style="display:none" onchange="fRestore(this.files[0])"></label></div>`}
+function loginHtml(){return `<div class="wrap" dir="ltr" style="font-family:system-ui,sans-serif;text-align:left"><h2 style="margin-top:40px">Sign in</h2><label>ID</label><input id="lu" autocapitalize="none" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><div id="gm" style="color:var(--red);min-height:26px"></div><button class="go" style="width:100%" onclick="login()">Sign in</button></div>`}
+function shopHtml(){return `<div class="wrap"><h1 style="margin:30px 0 6px">کون سی دکان؟</h1><div style="color:var(--mute);margin-bottom:16px">دکان چنیں، آگے سارا حساب صرف اسی دکان کا ہوگا</div>`+SHOPS.map((n,i)=>`<button class="box" style="display:block;width:100%;text-align:right;font:inherit;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:12px;padding:22px 16px" onclick="pick(${i})">🏪 ${n}</button>`).join("")+`<button class="small" onclick="logout()">Logout (${esc(ME)})</button></div>`}
+function gate(){const g=document.getElementById("gate");g.style.display="block";
+ if(!window.crypto||!crypto.subtle){g.innerHTML="<p dir='ltr' style='font-family:system-ui'>Secure login is not available on this address. Open this page from an https link.</p>";return}
+ if(!AU)g.innerHTML=setupHtml();else if(!ME)g.innerHTML=loginHtml();else if(!S.sel)g.innerHTML=shopHtml();else{g.style.display="none";g.innerHTML="";if(!CF.byDone){COLS.forEach(c=>S[c].forEach(x=>{if(x.by===undefined)x.by="old"}));CF.byDone=1;cfSave();merging=true;save();saveB();saveO();savePurs();merging=false}draw()}}
+async function setup(){const id=vv("si0").trim(),pw=vv("sp0");if(!id||pw.length<6)return gmsg("ID needed; password min 6 characters");
+ const dk=await crypto.subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"]);
+ AU={t:Date.now(),users:[{id,...await wrap(dk,pw)}]};auSave();gate()}
+async function login(tried){const id=vv("lu").trim().toLowerCase(),pw=vv("lp"),u=AU.users.find(x=>x.id.toLowerCase()===id);gmsg("…");
+ try{if(!u)throw 0;DK=await unwrap(u,pw);ME=u.id;sessionStorage.setItem("hs",JSON.stringify({id:ME,k:b64(await crypto.subtle.exportKey("raw",DK))}));
+ if(S.pending){try{await absorb(S.pending)}catch(e){}S.pending=null}gate()}
+ catch(e){if(tried!==1&&CF.cid&&/^https/.test(location.protocol)){gmsg("Checking Drive for a newer password…");gtok(async()=>{try{const i=await dfind();if(i){const c=JSON.parse(await dget(i));if(c.auth&&c.auth.t>AU.t){AU=c.auth;auSave();return login(1)}}}catch(e){}gmsg("Wrong ID or password")})}else gmsg("Wrong ID or password")}}
+function logout(){sessionStorage.removeItem("hs");DK=ME=null;S.sel=false;closeCloud();gate()}
+function pick(i){S.shop=i;S.tab="dash";S.sel=true;gate();window.scrollTo(0,0)}
+async function boot(){try{const o=JSON.parse(sessionStorage.getItem("hs")||"null");if(o&&AU){DK=await crypto.subtle.importKey("raw",ub(o.k),"AES-GCM",true,["encrypt","decrypt"]);ME=o.id}}catch(e){}gate()}
+const isAd=()=>AU.users[0].id===ME;
+async function chPw(){const u=AU.users.find(x=>x.id===ME),n=vv("pw1");if(n.length<6)return cmsg("New password: min 6 characters");
+ try{await unwrap(u,vv("pw0"))}catch(e){return cmsg("Current password is wrong")}
+ Object.assign(u,await wrap(DK,n));AU.t=Date.now();auSave();dirty();cmsg("Password changed ✓");CF.cid&&sync()}
+async function rsPw(){if(!isAd())return;const u=AU.users.find(x=>x.id===vv("ru")),n=vv("rp");if(!u||n.length<6)return cmsg("New password: min 6 characters");
+ Object.assign(u,await wrap(DK,n));AU.t=Date.now();auSave();dirty();cmsg("Password reset for "+u.id+" ✓");CF.cid&&sync()}
+async function addUser(){if(!isAd())return;const id=vv("nu").trim(),pw=vv("np");if(!id||pw.length<6)return cmsg("ID needed; password min 6 characters");
+ if(AU.users.some(u=>u.id.toLowerCase()===id.toLowerCase()))return cmsg("This ID already exists");
+ AU.users.push({id,...await wrap(DK,pw)});AU.t=Date.now();auSave();dirty();openCloud();cmsg("User "+id+" added ✓");CF.cid&&sync()}
+function delUser(){if(!isAd())return;const id=vv("ru");if(!id||!confirm("Remove "+id+"? Their past entries stay."))return;
+ AU.users=AU.users.filter(u=>u.id!==id);AU.t=Date.now();auSave();dirty();openCloud();cmsg(id+" removed ✓");CF.cid&&sync()}
+async function fileOut(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([await bundle()],{type:"application/json"}));a.download="hisab-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();cmsg("Encrypted file downloaded")}
+function fileIn(f){if(f)f.text().then(absorb).then(()=>cmsg("Imported ✓")).catch(()=>cmsg("Invalid file or different accounts"))}
+function txtIn(){const v=vv("ti").trim();if(v)absorb(v).then(()=>cmsg("Imported ✓")).catch(()=>cmsg("Invalid text"))}
+function openCloud(){if(!ME)return;const ad=ME===AU.users[0].id;document.getElementById("pn").innerHTML=`<div class="pn" onclick="if(event.target===this)closeCloud()"><div dir="ltr" style="font-family:system-ui,sans-serif;text-align:left">
+<b>☁ Cloud &amp; Account</b> <span style="color:var(--mute)">signed in as ${esc(ME)}</span>
+<div class="sec">Google Drive sync</div>
+<label>Google Client ID</label><input id="cid" value="${esc(CF.cid||"")}" onchange="CF.cid=this.value.trim();tc=null;tok=null;cfSave()">
+<button class="small" onclick="sync()">Sync now</button>
+<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" style="width:auto;min-height:0" ${CF.auto?"checked":""} onchange="CF.auto=this.checked;cfSave()">Auto-sync after every change</label>
+<div id="cm" style="color:var(--mute);font-size:13px">Last sync: ${CF.last||"never"}</div>
+<details><summary>Drive setup (one time)</summary><ol style="padding-inline-start:20px"><li>Open console.cloud.google.com, create a project, enable "Google Drive API".</li><li>Create an OAuth consent screen and add your Gmail as a test user.</li><li>Credentials → OAuth client ID → Web application. Add this to Authorized JavaScript origins: <b>${esc(location.origin)}</b></li><li>Paste the Client ID above. Use the same Google account on all 3 devices.</li></ol></details>
+<div class="sec">Change my password</div>
+<input id="pw0" type="password" placeholder="Current password"><input id="pw1" type="password" placeholder="New password (min 6)" style="margin-top:6px"><button class="small" onclick="chPw()">Change password</button>
+${ad?`<div class="sec">Admin: users</div><div style="color:var(--mute);font-size:13px">${AU.users.map(u=>esc(u.id)).join(", ")}</div><input id="nu" placeholder="New user ID" autocapitalize="none" style="margin-top:6px"><input id="np" type="password" placeholder="Password (min 6)" style="margin-top:6px"><button class="small" onclick="addUser()">Add user</button>${AU.users.length>1?`<select id="ru" style="margin-top:10px">${AU.users.slice(1).map(u=>`<option>${esc(u.id)}</option>`).join("")}</select><input id="rp" type="password" placeholder="New password for this user" style="margin-top:6px"><button class="small" onclick="rsPw()">Reset password</button><button class="small" onclick="delUser()">Remove user</button>`:""}`:""}
+<div class="sec">Backup</div>
+<button class="small" onclick="fileOut()">Download encrypted file</button><label class="small" style="display:inline-block">Import file<input type="file" style="display:none" onchange="fileIn(this.files[0])"></label>
+<textarea id="ti" placeholder="Paste an old plain-text backup here"></textarea><button class="small" onclick="txtIn()">Import text</button>
+<div style="margin-top:12px"><button class="small" onclick="logout()">Logout</button><button class="small" onclick="closeCloud()">Close</button></div></div></div>`}
+function dashView(){
+ const rows=mine(),td=rows.filter(r=>r.d===today()),mk=today().slice(0,7),mo=rows.filter(r=>r.d.startsWith(mk));
+ const m={};rows.forEach(r=>{if(r.n)m[r.n]=(m[r.n]||0)+bal(r)});const V=Object.values(m).filter(v=>Math.round(v)),get=V.filter(v=>v>0).reduce((a,v)=>a+v,0),give=-V.filter(v=>v<0).reduce((a,v)=>a+v,0);
+ const op=S.orders.filter(o=>o.s===S.shop&&o.st!=="done").sort((a,b)=>(a.due||"9").localeCompare(b.due||"9"));
+ const n0=new Date(),sv=[...Array(6)].map((_,i)=>{const d=new Date(n0.getFullYear(),n0.getMonth()-5+i,1),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),R=rows.filter(r=>r.d.startsWith(k));return[k,sum(R,"sale"),sum(R,"buy")]});
+ const mx=Math.max(1,...sv.map(x=>Math.max(x[1],x[2])));
+ const rc=mine().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).slice(0,5);
+ return `<div class="box" style="margin-bottom:12px"><b>🏪 ${SHOPS[S.shop]}</b><small>${esc(ME)} · ${today()}</small></div>
+<div class="sec" style="margin-top:0">آج</div>${stats(td)}
+<div class="sec">اس مہینے</div>${stats(mo)}
+<div class="sec">ادھار</div><div class="grid"><div class="box"><small>ہم نے لینے ہیں</small><b class="pos">${fm(get)}</b></div><div class="box"><small>ہم نے دینے ہیں</small><b class="neg">${fm(give)}</b></div></div>
+<div class="sec">کھلے آرڈر (${op.length})</div>${op.slice(0,4).map(o=>`<div class="row" style="cursor:pointer" onclick="showOrder(${o.id})"><div class="l"><b>${esc(o.c)}</b> · ${esc(o.desc)}<small>${o.due?"ڈیلیوری "+o.due:"تاریخ نہیں"} · بقایا ${fm(o.rem)}</small></div></div>`).join("")||`<div class="empty">کوئی کھلا آرڈر نہیں</div>`}
+<div class="sec">پچھلے 6 مہینے: <span class="pos">فروخت</span> / <span style="color:var(--blu)">خرید</span></div><div class="box">${sv.map(x=>`<div style="display:flex;gap:8px;align-items:center;font-size:13px"><span style="width:56px;color:var(--mute)" dir="ltr">${x[0].slice(2)}</span><div style="flex:1"><div class="bar" style="--c:var(--grn);margin:2px 0"><i style="width:${Math.round(x[1]/mx*100)}%"></i></div><div class="bar" style="--c:var(--blu);margin:2px 0"><i style="width:${Math.round(x[2]/mx*100)}%"></i></div></div><span>${fm(x[1])}</span></div>`).join("")}</div>
+<div class="sec">حالیہ اندراجات</div>${rc.map(r=>`<div class="row" style="--c:var(${TC[r.t]})"><div class="l"><b style="color:var(--c)">${TYPES[r.t]}</b> · ${r.i}<small>${r.d}${r.by&&r.by!=="old"?" · ✍ "+esc(r.by):""}${r.n?" · "+esc(r.n):""}</small></div><span class="amt">${fm(r.a)}</span></div>`).join("")||`<div class="empty">ابھی کوئی اندراج نہیں</div>`}`;
+}
+function draw(){chrome();document.getElementById("view").innerHTML={dash:dashView,add:addView,rec:recView,led:ledView,bil:bilView,ord:ordView,old:oldView,sum:sumView}[S.tab]();if(S.tab==="bil"&&!S.vb){fillEd();fillPre();calc()}if(S.tab==="ord"&&!S.ov){fillQ();qcalc()}if(S.tab==="old"){if(S.vp)showImgs();else{oc(1);fillU();oc(0)}}}
+try{S.pur=JSON.parse(localStorage.getItem("hisab1p")||"[]")}catch(e){}
+try{S.orders=JSON.parse(localStorage.getItem("hisab1o")||"[]")}catch(e){}
+try{S.bills=JSON.parse(localStorage.getItem("hisab1b")||"[]")}catch(e){}
+load();if(S.bills.some(b=>!b.lk)){S.bills.filter(b=>!b.lk).forEach(mkRows);save();saveB()}boot();
+</script>
+</body>
+</html>
